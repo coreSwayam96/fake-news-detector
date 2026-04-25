@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | News Verifier</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="/"><b>NEWS</b>Check AI</a>
+        <div>
+            <a href="/" class="btn btn-outline-light btn-sm me-2">Home</a>
+            <a href="/about" class="btn btn-outline-light btn-sm">About</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row">
+        <!-- Input Panel -->
+        <div class="col-lg-5">
+            <div class="card shadow-sm p-4 mb-4">
+                <h5 class="mb-3">📋 Paste News Article</h5>
+                <form action="/main" method="POST" id="newsForm">
+                    <textarea class="form-control" name="news_text" rows="10"
+                        placeholder="Paste full news article here..." required minlength="50"></textarea>
+                    <button type="submit" class="btn btn-primary mt-3 w-100" id="submitBtn">
+                        🔍 Analyze & Verify
+                    </button>
+                </form>
+            </div>
+            <!-- How it works -->
+            <div class="card shadow-sm p-3">
+                <h6 class="text-primary border-bottom pb-2">How It Works</h6>
+                <ul class="list-group list-group-flush small">
+                    <li class="list-group-item">📊 <b>ML Model:</b> TF-IDF + Logistic Regression (WELFake)</li>
+                    <li class="list-group-item">🌐 <b>Web Check:</b> NewsAPI + Google Search</li>
+                    <li class="list-group-item">🎯 <b>Final Score:</b> 40% ML + 60% Web Verification</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="col-lg-7">
+            {% if final_verdict %}
+
+            <!-- Final Combined Verdict -->
+            <div class="card shadow border-{{ final_class }} border-3 mb-3">
+                <div class="card-body text-center py-4">
+                    <h6 class="text-muted text-uppercase">Final Verdict</h6>
+                    <h1 class="text-{{ final_class }}">{{ final_verdict }}</h1>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <!-- ML Result -->
+                <div class="col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h6 class="text-muted">🤖 ML Model Result</h6>
+                            <h4 class="text-{{ ml_status }}">{{ ml_prediction }}</h4>
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>Confidence</span><strong>{{ ml_confidence }}%</strong>
+                            </div>
+                            <div class="progress" style="height:10px;">
+                                <div class="progress-bar bg-{{ ml_status }}"
+                                     style="width:{{ ml_confidence }}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Verification Result -->
+                <div class="col-md-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h6 class="text-muted">🌐 Web Verification</h6>
+                            <h4 class="text-{{ web_data.verdict_class }}">{{ web_data.web_verdict }}</h4>
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span>Web Score</span><strong>{{ web_data.web_score }}/100</strong>
+                            </div>
+                            <div class="progress" style="height:10px;">
+                                <div class="progress-bar bg-{{ web_data.verdict_class }}"
+                                     style="width:{{ web_data.web_score }}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sources Found -->
+            {% if web_data.news_titles or web_data.trusted_sources %}
+            <div class="card shadow-sm mt-3">
+                <div class="card-body">
+                    <h6 class="text-primary border-bottom pb-2">📰 Sources Found Online</h6>
+                    <p class="small text-muted mb-2">Query used: <i>"{{ web_data.query_used }}"</i></p>
+
+                    {% if web_data.news_titles %}
+                    <p class="small fw-bold mb-1">From NewsAPI ({{ web_data.news_count }} results):</p>
+                    <ul class="small">
+                        {% for title in web_data.news_titles %}
+                        <li>{{ title }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+
+                    {% if web_data.trusted_sources %}
+                    <p class="small fw-bold mb-1">Trusted Sources (Google):</p>
+                    <ul class="small">
+                        {% for src in web_data.trusted_sources %}
+                        <li><a href="{{ src }}" target="_blank">{{ src }}</a></li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% else %}
+            <div class="alert alert-info text-center py-5 mt-3">
+                <h5>👈 Paste a news article and click Analyze</h5>
+                <p class="mb-0 small">The system will check it using both ML and live web search.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('newsForm').addEventListener('submit', function() {
+        const btn = document.getElementById('submitBtn');
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Analyzing & Searching Web...';
+        btn.disabled = true;
+    });
+</script>
+</body>
+</html>

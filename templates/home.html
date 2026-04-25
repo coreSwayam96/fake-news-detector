@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Global News Verifier | Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .hero-section { background: #1a1a1a; color: white; padding: 60px 0; }
+        .news-card img { height: 200px; object-fit: cover; }
+        .why-section { background: #f8f9fa; padding: 60px 0; }
+        .how-section { background: #ffffff; padding: 60px 0; }
+        .channels-section { background: #f8f9fa; padding: 60px 0; }
+        .about-section { background: #1a1a1a; color: white; padding: 60px 0; }
+        .step-number {
+            width: 50px; height: 50px;
+            background: #0d6efd;
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; font-weight: bold;
+            margin: 0 auto 15px;
+        }
+        .channel-box {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px 10px;
+            text-align: center;
+            background: white;
+            transition: box-shadow 0.2s;
+        }
+        .channel-box:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .channel-box .logo { font-size: 2rem; margin-bottom: 8px; }
+        .tech-badge {
+            display: inline-block;
+            background: #343a40;
+            border-radius: 20px;
+            padding: 5px 15px;
+            margin: 4px;
+            font-size: 0.85rem;
+            color: #adb5bd;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><b>NEWS</b>Check AI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#why">Why Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#channels">Sources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-primary btn-sm" href="/about">Enter Portal</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO (your original) -->
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4">Combatting Misinformation with NLP</h1>
+            <p class="lead">A Data Science approach to verifying digital content.</p>
+            <a href="/about" class="btn btn-primary btn-lg mt-3">Enter Project Portal</a>
+        </div>
+    </header>
+
+    <!-- TRENDING NEWS FEED (your original) -->
+    <div class="container my-5">
+        <h3 class="mb-4">Trending News Feed</h3>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card news-card shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=500" class="card-img-top" alt="News">
+                    <div class="card-body">
+                        <h5 class="card-title">Global Markets Update</h5>
+                        <p class="card-text text-muted">Analyzing the latest trends in international trade...</p>
+                        <a href="/main" class="btn btn-outline-primary btn-sm">Verify This Article</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card news-card shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1585829365234-781fcd50c3ef?q=80&w=500" class="card-img-top" alt="News">
+                    <div class="card-body">
+                        <h5 class="card-title">Technology Breakthroughs</h5>
+                        <p class="card-text text-muted">How AI is reshaping the modern workforce...</p>
+                        <a href="/main" class="btn btn-outline-primary btn-sm">Verify This Article</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card news-card shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=500" class="card-img-top" alt="News">
+                    <div class="card-body">
+                        <h5 class="card-title">World Health Report</h5>
+                        <p class="card-text text-muted">New findings in digital healthcare analytics...</p>
+                        <a href="/main" class="btn btn-outline-primary btn-sm">Verify This Article</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: WHY CHOOSE NEWSCHECK AI -->
+    <section class="why-section" id="why">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Why Choose NEWSCheck AI?</h2>
+                <p class="text-muted">Here is what makes our system different from a simple Google search.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm border-0 text-center p-3">
+                        <div class="card-body">
+                            <div class="fs-1 mb-3">🧠</div>
+                            <h5 class="card-title fw-bold">NLP-Powered Model</h5>
+                            <p class="card-text text-muted small">
+                                Our model is trained on the <strong>WELFake Dataset</strong> with 72,314 real and fake articles. It uses TF-IDF vectorization with bigrams to detect writing patterns that are common in fake news.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm border-0 text-center p-3">
+                        <div class="card-body">
+                            <div class="fs-1 mb-3">🌐</div>
+                            <h5 class="card-title fw-bold">Live Web Verification</h5>
+                            <p class="card-text text-muted small">
+                                Every article you paste is searched across the internet using <strong>NewsAPI</strong> and <strong>Google Custom Search</strong> in real time. If a story is true, trusted outlets will have covered it.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm border-0 text-center p-3">
+                        <div class="card-body">
+                            <div class="fs-1 mb-3">📊</div>
+                            <h5 class="card-title fw-bold">Confidence Scoring</h5>
+                            <p class="card-text text-muted small">
+                                We do not just say REAL or FAKE. The system shows a <strong>confidence percentage</strong> and an UNCERTAIN state when evidence is mixed — so you are never misled by a borderline result.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm border-0 text-center p-3">
+                        <div class="card-body">
+                            <div class="fs-1 mb-3">⚡</div>
+                            <h5 class="card-title fw-bold">Instant Results</h5>
+                            <p class="card-text text-muted small">
+                                Paste any news article and get a verdict in seconds. No sign-up required. The system combines <strong>ML score (40%)</strong> and <strong>web verification score (60%)</strong> for the final verdict.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: HOW IT WORKS -->
+    <section class="how-section" id="how">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">How It Works</h2>
+                <p class="text-muted">4 simple steps from pasting a news article to getting a verdict.</p>
+            </div>
+            <div class="row g-4 text-center">
+                <div class="col-md-3">
+                    <div class="step-number">1</div>
+                    <h5 class="fw-bold">Paste the Article</h5>
+                    <p class="text-muted small">Copy any news article from any website and paste it into the text box on our detection page.</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="step-number">2</div>
+                    <h5 class="fw-bold">NLP Preprocessing</h5>
+                    <p class="text-muted small">The text is cleaned using NLTK. Stopwords are removed, words are stemmed using PorterStemmer, and TF-IDF vectorization is applied.</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="step-number">3</div>
+                    <h5 class="fw-bold">Dual Verification</h5>
+                    <p class="text-muted small">Two checks run simultaneously — the Logistic Regression ML model and a live web search using NewsAPI and Google Custom Search API.</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="step-number">4</div>
+                    <h5 class="fw-bold">Final Verdict</h5>
+                    <p class="text-muted small">Both scores are combined (40% ML + 60% Web) to produce a final result: LIKELY REAL, UNCERTAIN, or LIKELY FAKE — with sources shown.</p>
+                </div>
+            </div>
+
+            <!-- Code preview cards -->
+            <div class="row mt-5 g-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-dark text-white small">
+                            📄 train_model.py — Vectorization &amp; Training
+                        </div>
+                        <div class="card-body bg-light">
+                            <pre class="small mb-0" style="color:#333;">tfidf = TfidfVectorizer(
+    max_features=5000,
+    ngram_range=(1,2)  # bigrams
+)
+X = tfidf.fit_transform(df['content'])
+
+model = LogisticRegression(
+    solver='liblinear'
+)
+model.fit(X_train, y_train)</pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-dark text-white small">
+                            📄 app.py — Confidence + Verdict Logic
+                        </div>
+                        <div class="card-body bg-light">
+                            <pre class="small mb-0" style="color:#333;">prob_array = model.predict_proba(vec)[0]
+confidence = max(prob_array) * 100
+
+# Combined score
+ml_score  = confidence * 0.4
+web_score = web_data["web_score"] * 0.6
+combined  = ml_score + web_score
+
+if combined >= 60:
+    verdict = "LIKELY REAL"</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: TRUSTED CHANNELS -->
+    <section class="channels-section" id="channels">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Sources We Cross-Check Against</h2>
+                <p class="text-muted">Our web verification searches these trusted global and Indian news outlets.</p>
+            </div>
+            <div class="row g-3">
+                <div class="col-6 col-md-2">
+                    <div class="channel-box">
+                        <div class="logo">🔴</div>
+                        <div class="fw-bold small">BBC News</div>
+                        <div class="text-muted" style="font-size:0.7rem;">UK</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="channel-box">
+                        <div class="logo">📰</div>
+                        <div class="fw-bold small">Reuters</div>
+                        <div class="text-muted" style="font-size:0.7rem;">International</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="channel-box">
+                        <div class="logo">🗽</div>
+                        <div class="fw-bold small">New York Times</div>
+                        <div class="text-muted" style="font-size:0.7rem;">USA</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="channel-box">
+                        <div class="logo">💼</div>
+                        <div class="fw-bold small">Forbes</div>
+                        <div class="text-muted" style="font-size:0.7rem;">USA</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="channel-box">
+                        <div class="logo">🌍</div>
+                        <div class="fw-bold small">AP News</div>
+                        <div class="text-muted" style="font-size:0.7rem;">International</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="channel-box">
+                        <div class="logo">📺</div>
+                        <div class="fw-bold small">India TV</div>
+                        <div class="text-muted" style="font-size:0.7rem;">India</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="channel-box">
+                        <div class="logo">🇮🇳</div>
+                        <div class="fw-bold small">NDTV</div>
+                        <div class="text-muted" style="font-size:0.7rem;">India</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="channel-box">
+                        <div class="logo">📖</div>
+                        <div class="fw-bold small">The Hindu</div>
+                        <div class="text-muted" style="font-size:0.7rem;">India</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="channel-box">
+                        <div class="logo">🏙️</div>
+                        <div class="fw-bold small">Times of India</div>
+                        <div class="text-muted" style="font-size:0.7rem;">India</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="channel-box">
+                        <div class="logo">🌐</div>
+                        <div class="fw-bold small">The Guardian</div>
+                        <div class="text-muted" style="font-size:0.7rem;">UK</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="channel-box">
+                        <div class="logo">📡</div>
+                        <div class="fw-bold small">Hindustan Times</div>
+                        <div class="text-muted" style="font-size:0.7rem;">India</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="channel-box">
+                        <div class="logo">🗞️</div>
+                        <div class="fw-bold small">Washington Post</div>
+                        <div class="text-muted" style="font-size:0.7rem;">USA</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: ABOUT THE PROJECT -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-md-7">
+                    <h2 class="fw-bold mb-3">About This Project</h2>
+                    <p class="text-white-50">
+                        NEWSCheck AI is a Final Year Project submitted for BCA (Data Science & AI) at Babu Banarasi Das University, Lucknow. The project addresses the growing problem of misinformation in digital media using Natural Language Processing.
+                    </p>
+                    <p class="text-white-50 mt-3">
+                        The system was trained on the <strong class="text-white">WELFake Dataset</strong> — a publicly available dataset with 72,314 labeled news articles. Text preprocessing is done using NLTK (stopword removal, PorterStemmer). The model uses TF-IDF vectorization with 1–2 gram range and classifies using Logistic Regression with probability scoring.
+                    </p>
+                    <p class="text-white-50 mt-3">
+                        The web verification layer uses <strong class="text-white">NewsAPI</strong> (100 free requests/day) and <strong class="text-white">Google Custom Search API</strong> (100 free searches/day) to search the internet and check if the article was covered by trusted outlets.
+                    </p>
+                    <div class="mt-4">
+                        <span class="tech-badge">Python 3</span>
+                        <span class="tech-badge">Flask</span>
+                        <span class="tech-badge">scikit-learn</span>
+                        <span class="tech-badge">NLTK</span>
+                        <span class="tech-badge">TF-IDF</span>
+                        <span class="tech-badge">Logistic Regression</span>
+                        <span class="tech-badge">NewsAPI</span>
+                        <span class="tech-badge">Google CSE</span>
+                        <span class="tech-badge">Bootstrap 5</span>
+                        <span class="tech-badge">joblib</span>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="card bg-dark border-secondary text-center p-4">
+                        <h5 class="text-white mb-4">Project Stats</h5>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="border border-secondary rounded p-3">
+                                    <div class="fs-2 fw-bold text-primary">72K+</div>
+                                    <div class="text-white-50 small">Training Samples</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="border border-secondary rounded p-3">
+                                    <div class="fs-2 fw-bold text-success">94%</div>
+                                    <div class="text-white-50 small">Model Accuracy</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="border border-secondary rounded p-3">
+                                    <div class="fs-2 fw-bold text-warning">2-in-1</div>
+                                    <div class="text-white-50 small">ML + Web Check</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="border border-secondary rounded p-3">
+                                    <div class="fs-2 fw-bold text-info">12+</div>
+                                    <div class="text-white-50 small">Trusted Sources</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="/about" class="btn btn-primary mt-4 w-100">Enter the Application →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white-50 text-center py-4 border-top border-secondary">
+        <div class="container">
+            <p class="mb-1"><strong class="text-white">NEWSCheck AI</strong> — Fake News Detection using NLP</p>
+            <p class="mb-0 small">BCA (Data Science & AI) | Babu Banarasi Das University, Lucknow | Session 2025–26</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

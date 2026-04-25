@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+WELFake_Dataset.csv
+archive.zip
